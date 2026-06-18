@@ -1,0 +1,28 @@
+{
+  "simulation_type": "compartment",
+  "model": "SIRD",
+  "params": {
+    "beta": 0.35,
+    "gamma": 0.08,
+    "mu": 0.02
+  },
+  "t_span": [0, 180],
+  "dt": 0.05,
+  "method": "rk4",
+  "N": 2000.0,
+  "I0": 3.0,
+  "interventions": [
+    {
+      "type": "social_distancing",
+      "start_time": 20,
+      "end_time": 90,
+      "intensity": 0.7,
+      "reduction_factor": 0.75
+    }
+  ],
+  "output": {
+    "plot": true,
+    "save_data": true,
+    "output_dir": "./results/sird_json"
+  }
+}

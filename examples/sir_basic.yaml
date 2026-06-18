@@ -1,0 +1,36 @@
+# SIR 模型基础配置示例
+# SIR Model Basic Example
+
+simulation_type: compartment  # 仿真类型: compartment 或 network
+model: SIR                    # 模型: SIR / SIRD / SEIR / SEIRS
+
+# 模型参数
+params:
+  beta: 0.3       # 传染率 β (每人每天)
+  gamma: 0.1      # 康复率 γ (1/感染持续天数)
+  # R0 = beta / gamma = 3.0
+
+# 时间设置
+t_span: [0, 150]  # 仿真时间区间 [开始, 结束] (天)
+dt: 0.1           # 时间步长 (天)
+
+# 数值方法
+method: rk4       # 积分方法: euler / rk4
+
+# 人口设置
+N: 1000.0         # 总人口
+I0: 1.0           # 初始感染人数
+
+# 输出设置
+output:
+  plot: true          # 是否绘图
+  save_data: true     # 是否保存数据
+  output_dir: ./results/sir_basic
+
+# 干预措施 (可选)
+# interventions:
+#   - type: social_distancing
+#     start_time: 30
+#     end_time: 60
+#     intensity: 0.7
+#     reduction_factor: 0.8

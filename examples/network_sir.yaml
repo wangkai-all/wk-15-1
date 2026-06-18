@@ -1,0 +1,41 @@
+# 网络仿真配置示例
+# Network-Based Simulation Example
+
+simulation_type: network    # 网络仿真
+model: SIR                  # 模型: SIR / SIRD / SEIR / SEIRS
+
+# 网络设置
+graph_type: small_world     # 网络类型: random / small_world / scale_free / grid / fully_connected
+n_agents: 500               # 节点数/个体数
+graph_kwargs:               # 网络生成参数
+  k: 6                      # 小世界网络: 每个节点的邻居数
+  p: 0.1                    # 小世界网络: 重连概率
+
+# 模型参数
+params:
+  beta: 0.25                # 传染率 β (每个接触的感染概率/天)
+  gamma: 0.1                # 康复率 γ
+
+# 时间设置
+t_span: [0, 150]
+dt: 0.5                     # 网络仿真可用稍大的步长
+
+initial_infected: 2         # 初始感染人数
+seed: 42                    # 随机种子 (便于复现)
+
+record_snapshots: true      # 是否记录网络快照
+snapshot_interval: 10       # 快照间隔 (步数)
+
+# 干预措施
+interventions:
+  - type: quarantine
+    start_time: 40
+    end_time: 100
+    intensity: 0.8
+    beta_reduction: 0.9
+    coverage: 0.7
+
+output:
+  plot: true
+  save_data: true
+  output_dir: ./results/network_sir

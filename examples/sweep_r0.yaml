@@ -1,0 +1,43 @@
+# 参数扫描配置示例
+# Parameter Sweep Example
+
+simulation_type: compartment
+model: SIR
+
+# 基础参数
+params:
+  gamma: 0.1       # 康复率 γ
+
+# 时间设置
+t_span: [0, 200]
+dt: 0.1
+method: rk4
+
+N: 1000.0
+I0: 1.0
+
+# 参数扫描设置
+# 扫描 R0 (通过 beta 变化)
+sweep_params:
+  beta:             # 参数名
+    range: [0.05, 0.8]    # 取值范围 [起始, 结束]
+    num: 20                # 取值点数
+
+# 关注的指标
+# 如果不指定，返回所有指标
+metrics:
+  - peak_infected
+  - peak_time
+  - total_ever_infected
+  - R0
+
+# 干预措施 (可选)
+# interventions:
+#   - type: social_distancing
+#     start_time: 30
+#     end_time: 80
+#     intensity: 0.5
+
+output:
+  plot: true
+  output_dir: ./results/sweep_r0
